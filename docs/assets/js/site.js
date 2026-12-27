@@ -55,8 +55,15 @@
   if (index) {
     const nav = $('.collection-nav', index), wrap = $('.collection-nav-desc-wrapper', index);
     const pics = $$('.image-container[data-url-id]', index);
-    let current = 0, clock;
-    const show = id => $$('[data-url-id]', index).forEach(e => e.classList.toggle('active', e.dataset.urlId === id));
+    let current = 0, clock, shown;
+    // Every fade starts from what is on screen now, so changing quickly between links stays smooth.
+    const show = id => {
+      if (id === shown) return;
+      shown = id;
+      const imgs = pics.map(p => $('img', p)), from = imgs.map(i => getComputedStyle(i).opacity);
+      $$('[data-url-id]', index).forEach(e => e.classList.toggle('active', e.dataset.urlId === id));
+      imgs.forEach((img, i) => img.animate({ opacity: [from[i], pics[i].dataset.urlId === id ? 1 : 0] }, { duration: 1200, easing: 'ease-in-out' }));
+    };
     const play = () => {
       clearInterval(clock);
       clock = setInterval(() => { current = (current + 1) % pics.length; show(pics[current].dataset.urlId); }, 5000);

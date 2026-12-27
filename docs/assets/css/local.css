@@ -11,6 +11,11 @@
 .sqs-gallery-design-grid-slide .image-slide-anchor { position: relative; overflow: hidden; }
 .sqs-gallery-design-grid-slide .image-slide-anchor.content-fit > img { object-fit: contain; }
 
+/* Home page pictures: crossfade (timed in site.js). plus-lighter adds the two pictures together, so the white
+   background does not show through halfway. */
+.collection-images .image-container[data-url-id] img { opacity: 0; z-index: 1; mix-blend-mode: plus-lighter; will-change: opacity; transition: none; }
+.collection-images .image-container[data-url-id].active img { opacity: 1; }
+
 /* Fading galleries */
 .sqs-gallery-design-stacked { position: relative; }
 .sqs-gallery-design-stacked-slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .5s ease-out, visibility 0s .5s; }
