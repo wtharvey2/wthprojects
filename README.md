@@ -1,6 +1,6 @@
 # wthprojects.com
 
-Will Harvey's website as plain files. No Squarespace, no build step, no packages.
+Will Harvey's website as plain files.
 
 ## Run it on this computer
 
