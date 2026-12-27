@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSAE Steering — Will Harvey</title>
+<meta name="description" content="Design overview of a steering system for MIT's formula SAE car">
+<link rel="canonical" href="https://wthprojects.com/fsae-steering">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<meta property="og:site_name" content="Will Harvey">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FSAE Steering — Will Harvey">
+<meta property="og:url" content="https://wthprojects.com/fsae-steering">
+<meta property="og:description" content="Design overview of a steering system for MIT's formula SAE car">
+<meta property="og:image" content="https://wthprojects.com/assets/images/share-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/local.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body id="collection-5d1d217eb471c800012b61ff" class="tweak-social-icons-style-regular tweak-social-icons-shape-square tweak-site-ajax-loading-enable tweak-display-social-icons tweak-social-icons-on-right tweak-cart-link-display-hide tweak-cart-icon-style-cart tweak-cart-icon-weight-light tweak-cart-icon-size-small tweak-user-account-link-position-with-nav tweak-user-account-icon-weight-medium tweak-user-account-icon-size-medium tweak-show-footer  tweak-nav-style-standard tweak-nav-position-right tweak-menu-icon-weight-hairline tweak-menu-icon-size-extra-small tweak-nav-link-style-underline-on-hover tweak-mobile-nav-alignment-with-icon tweak-mobile-nav-always-show-tagline tweak-show-page-title-overlay-never tweak-page-title-overlay-blend-mode-multiply tweak-page-title-position-center tweak-show-page-title tweak-show-page-desc tweak-show-page-banner-image-never tweak-index-overlay-blend-mode-multiply tweak-index-slideshow-on tweak-index-slideshow-touch-on tweak-index-nav-position-bottom-center tweak-index-nav-layout-inline tweak-index-menu-link-style-underline-on-hover tweak-show-index-desc tweak-index-desc-position-middle tweak-hide-index-desc-on-hover tweak-gallery-style-horizontal tweak-show-gallery-title-overlay-never tweak-gallery-overlay-blend-mode-normal tweak-gallery-title-position-center tweak-show-gallery-desc tweak-show-gallery-image-captions-on-hovertap tweak-gallery-image-caption-indicator-position-bottom-right tweak-gallery-image-captions-position-bottom-center tweak-gallery-image-captions-below tweak-gallery-captions-overlay-blend-mode-normal tweak-blog-meta-primary-category tweak-blog-meta-secondary-date tweak-blog-list-style-stacked tweak-blog-list-separator-show tweak-blog-list-alignment-center tweak-blog-list-item-image-aspect-ratio-grid-11-square tweak-blog-list-item-image-aspect-ratio-stacked-11-square tweak-blog-list-item-title-show tweak-blog-list-item-excerpt-show tweak-blog-list-item-body-show tweak-blog-list-item-readmore-hide tweak-blog-list-item-meta-position-below-title tweak-blog-list-pagination-link-label-show tweak-blog-list-pagination-link-icon-show tweak-blog-list-pagination-link-icon-weight-light tweak-blog-item-alignment-center tweak-blog-item-meta-position-below-title tweak-blog-item-share-position-below-content tweak-blog-item-pagination-link-icon-show tweak-blog-item-pagination-link-title-show tweak-blog-item-pagination-link-meta-hide tweak-blog-item-pagination-link-icon-weight-hairline event-thumbnails event-thumbnail-size-32-standard event-date-label event-list-show-cats event-list-date event-list-time event-list-address event-list-icalgcal-links event-item-back-link tweak-product-list-image-aspect-ratio-43-four-three tweak-product-list-item-hover-behavior-fade tweak-product-list-meta-position-under tweak-product-list-mobile-meta-position-under tweak-product-list-meta-alignment-under-center tweak-product-list-meta-alignment-overlay-center-center tweak-product-list-show-title tweak-product-list-show-price tweak-product-list-filter-display-top tweak-product-list-filter-alignment-center tweak-product-item-nav-show-breadcrumb-and-pagination tweak-product-item-nav-pagination-style-previousnext tweak-product-item-nav-breadcrumb-alignment-left tweak-product-item-nav-pagination-alignment-split tweak-product-item-gallery-position-left tweak-product-item-gallery-design-stacked tweak-product-item-gallery-aspect-ratio-11-square tweak-product-item-gallery-thumbnail-alignment-left tweak-product-item-details-alignment-left tweak-product-item-details-show-title tweak-product-item-details-show-price tweak-product-item-details-show-excerpt tweak-product-item-details-excerpt-position-below-price tweak-product-item-details-show-share-buttons tweak-product-item-details-show-variants tweak-product-item-details-show-quantity tweak-product-item-details-options-style-text-only tweak-product-item-details-show-add-to-cart-button tweak-product-item-details-add-to-cart-button-style-outline tweak-product-item-details-add-to-cart-button-shape-rounded tweak-product-item-details-add-to-cart-button-padding-small tweak-product-item-image-zoom-enabled tweak-product-item-image-zoom-behavior-click tweak-product-item-lightbox-enabled tweak-related-products-image-aspect-ratio-11-square tweak-related-products-meta-alignment-under-center tweak-product-badge-style-circle tweak-product-badge-position-top-right tweak-product-badge-inset-floating newsletter-style-dark hide-opentable-icons opentable-style-dark small-button-style-outline small-button-shape-rounded medium-button-style-outline medium-button-shape-rounded large-button-style-outline large-button-shape-rounded image-block-poster-text-alignment-center image-block-card-dynamic-font-sizing image-block-card-content-position-center image-block-card-text-alignment-left image-block-overlap-dynamic-font-sizing image-block-overlap-content-position-center image-block-overlap-text-alignment-left image-block-collage-dynamic-font-sizing image-block-collage-content-position-top image-block-collage-text-alignment-left image-block-stack-dynamic-font-sizing image-block-stack-text-alignment-left button-style-outline button-corner-style-square tweak-product-quick-view-button-style-floating tweak-product-quick-view-button-position-bottom tweak-product-quick-view-lightbox-excerpt-display-truncate tweak-product-quick-view-lightbox-show-arrows tweak-product-quick-view-lightbox-show-close-button tweak-product-quick-view-lightbox-controls-weight-light tweak-share-buttons-style-icon-only tweak-share-buttons-icons-show tweak-share-buttons-labels-show tweak-share-buttons-counts-show tweak-share-buttons-standard-background-color native-currency-code-usd collection-5d1d217eb471c800012b61ff collection-type-page collection-layout-default mobile-style-available has-main-image" data-controller="MainContentPositioning, MercuryLoader">
+    <div class="mercury-transition-wrapper">
+      <div class="content-outer-wrapper">
+        <div class="overlay-nav-wrapper">
+          <div class="overlay-nav-inner-wrapper">
+            <nav class="main-navigation--overlay">
+        <div class="nav-item collection" id="id-5c5e582c71c10be188e384c5">
+          <a href="will">
+            <span>About</span>
+          </a>
+        </div>
+        <div class="nav-item collection" id="id-67912dfa27ad75579fa6c45e">
+          <a href="formula-sae">
+            <span>FSAE</span>
+          </a>
+        </div>
+        <div class="nav-item collection" id="id-67bbe2f3a668525eefa6b297">
+          <a href="driver-coaching">
+            <span>Driver Coaching</span>
+          </a>
+        </div>
+      <div class="nav-item index homepage" id="id-5c546413c83025d06e73b84d">
+        <a href="./">
+          <span>Home</span>
+        </a>
+      </div>
+            </nav>
+            <div class="header-social-icons--overlay">
+               <nav class="sqs-template-social-icons sqs-svg-icon--list">
+  <nav class="SocialLinks">
+    <div class="SocialLinks-inner">
+    <a href="mailto:wtharvey2@gmail.com" target="_blank" class="SocialLinks-link email" style="" aria-label="Email Will">
+        <div>
+          <svg class="SocialLinks-link-svg" viewBox="0 0 64 64">
+            <use class="SocialLinks-link-icon" xlink:href="#email-icon"></use>
+            <use class="SocialLinks-link-mask" xlink:href="#email-mask"></use>
+          </svg>
+        </div>
+      </a>
+    </div>
+  </nav>
+               </nav>
+            </div>
+          </div>
+        </div>
+        <header id="siteHeader" class="site-header">
+          <div class="site-branding">
+            <h1 class="image">
+              <a href="./">
+                <img src="assets/images/willharvey-logo-1767.webp" alt="Will Harvey" srcset="assets/images/willharvey-logo-500.webp 500w, assets/images/willharvey-logo-1000.webp 1000w, assets/images/willharvey-logo-1767.webp 1767w" sizes="(max-width: 767px) 110px, 330px">
+              </a>
+            </h1>
+          </div>
+          <a class="nav-toggle flex-item" id="navToggle" role="button" tabindex="0" aria-label="Menu" aria-expanded="false">
+            <div>
+              <svg class="Icon Icon--hamburger nav-toggle-label-icon" viewBox="0 0 24 18">
+                <g class="svg-icon use--even">
+                  <line fill="none" stroke-miterlimit="10" x1="0" y1="2" x2="24" y2="2"></line>
+                  <line fill="none" stroke-miterlimit="10" x1="0" y1="9" x2="24" y2="9"></line>
+                  <line fill="none" stroke-miterlimit="10" x1="0" y1="16" x2="24" y2="16"></line>
+                </g>
+                <g class="svg-icon use--odd">
+                  <line fill="none" stroke-miterlimit="10" x1="0" y1="1.5" x2="24" y2="1.5"></line>
+                  <line fill="none" stroke-miterlimit="10" x1="0" y1="8.5" x2="24" y2="8.5"></line>
+                  <line fill="none" stroke-miterlimit="10" x1="0" y1="15.5" x2="24" y2="15.5"></line>
+                </g>
+              </svg>
+              <svg class="Icon Icon--close nav-toggle-label-icon" viewBox="0 0 18 18">
+                <g class="svg-icon">
+                  <line fill="none" stroke-miterlimit="10" stroke-linecap="butt" x1="0" y1="0" x2="18" y2="18"></line>
+                  <line fill="none" stroke-miterlimit="10" stroke-linecap="butt" x1="18" y1="0" x2="0" y2="18"></line>
+                </g>
+              </svg>
+            </div>
+          </a>
+          <div class="nav-social-wrapper">
+            <nav id="mainNavigation" class="main-navigation  has-items">
+        <div class="nav-item collection" id="id-5c5e582c71c10be188e384c5">
+          <a href="will">
+            <span>About</span>
+          </a>
+        </div>
+        <div class="nav-item collection" id="id-67912dfa27ad75579fa6c45e">
+          <a href="formula-sae">
+            <span>FSAE</span>
+          </a>
+        </div>
+        <div class="nav-item collection" id="id-67bbe2f3a668525eefa6b297">
+          <a href="driver-coaching">
+            <span>Driver Coaching</span>
+          </a>
+        </div>
+      <div class="nav-item index homepage" id="id-5c546413c83025d06e73b84d">
+        <a href="./">
+          <span>Home</span>
+        </a>
+      </div>
+            </nav>
+            <div class="header-social-icons-with-nav">
+               <nav class="sqs-template-social-icons sqs-svg-icon--list">
+  <nav class="SocialLinks">
+    <div class="SocialLinks-inner">
+    <a href="mailto:wtharvey2@gmail.com" target="_blank" class="SocialLinks-link email" style="" aria-label="Email Will">
+        <div>
+          <svg class="SocialLinks-link-svg" viewBox="0 0 64 64">
+            <use class="SocialLinks-link-icon" xlink:href="#email-icon"></use>
+            <use class="SocialLinks-link-mask" xlink:href="#email-mask"></use>
+          </svg>
+        </div>
+      </a>
+    </div>
+  </nav>
+               </nav>
+            </div>
+          </div>
+          <div class="header-social-icons-right">
+             <nav class="sqs-template-social-icons sqs-svg-icon--list">
+  <nav class="SocialLinks">
+    <div class="SocialLinks-inner">
+    <a href="mailto:wtharvey2@gmail.com" target="_blank" class="SocialLinks-link email" style="" aria-label="Email Will">
+        <div>
+          <svg class="SocialLinks-link-svg" viewBox="0 0 64 64">
+            <use class="SocialLinks-link-icon" xlink:href="#email-icon"></use>
+            <use class="SocialLinks-link-mask" xlink:href="#email-mask"></use>
+          </svg>
+        </div>
+      </a>
+    </div>
+  </nav>
+             </nav>
+          </div>
+        </header>
+    		<div id="mainContent" class="main-content" role="main">
+          <div class="page-banner-wrapper">
+          </div>
+          <div class="title-card-wrapper">
+            <div class="overlay blended-overlay page-title-overlay title-card-overlay"></div>
+            <div class="title-card" data-slide-id="title-card">
+              <div class="title-desc-outer-wrapper">
+                <div class="title-desc-inner-wrapper">
+                  <h1 class="page-title">
+                    <span>FSAE Steering</span>
+                  </h1>
+                  <div class="page-desc"><p class=""></p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="main-content-inner-wrapper">
+    			<div class="sqs-layout sqs-grid-12 columns-12" data-type="page" id="page-5d1d217eb471c800012b61ff"><div class="row sqs-row"><div class="col sqs-col-12 span-12"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-html html-block" data-definition-name="website.components.html" id="block-32925317c6a6efec0aff"><div class="sqs-block-content"><div class="sqs-text-block-container">
+  <div class="sqs-html-content"><h1 style="text-align:center;white-space:pre-wrap;">Formula SAE Steering System</h1><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><p style="text-align:center;white-space:pre-wrap;" class="">Each school year, <a href="http://fsae.mit.edu" target="_blank" rel="noopener">MIT Motorsports</a> designs, builds, and competes against other universities with a formula-style car in the Formula SAE competition series. My second year on the team (2015-2016) focused on managing the steering system production, where we aimed to increase driver confidence in the car while also improving serviceability. 2016 was a significant year for the team because <strong>it was our first year to complete a car that could pass technical inspection and drive at competition, which yielded a 6th place overall finish.</strong></p></div>
+</div>
+</div></div></div></div><div class="row sqs-row"><div class="col sqs-col-6 span-6"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="88.48484848484848" data-definition-name="website.components.imageLayout" id="block-1f045b1d88444068cda9"><div class="sqs-block-content">
+  <div class="
+      image-block-outer-wrapper
+      layout-caption-below
+      design-layout-inline
+      combination-animation-none
+      individual-animation-none
+      individual-text-animation-none
+    " data-test="image-block-inline-outer-wrapper" style="--image-component-focal-point: 50% 50%;--image-component-object-fit: cover;">
+      <figure class="sqs-block-image-figure intrinsic" style="max-width:662px;">
+      <div class="image-block-wrapper">
+        <div class="sqs-image-shape-container-element js-image-container
+            has-aspect-ratio
+          " style="
+            position: relative;
+            padding-bottom:88.48484802246094%;
+            overflow: hidden;-webkit-mask-image: -webkit-radial-gradient(white, black);
+          ">
+          <img alt="" src="assets/images/fullsizeoutput-921-662.webp" width="662" height="827" sizes="auto, (max-width: 640px) 100vw, (max-width: 767px) 50.00vw, 50.00vw" style="display:block;object-position: var(--image-component-focal-point);object-fit: var(--image-component-object-fit);" loading="lazy" decoding="async" srcset="assets/images/fullsizeoutput-921-500.webp 500w, assets/images/fullsizeoutput-921-662.webp 662w">
+        </div>
+      </div>
+        <figcaption class="image-caption-wrapper">
+          <div class="image-caption"></div>
+        </figcaption>
+      </figure>
+  </div>
+</div></div><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="66.86868686868686" data-definition-name="website.components.imageLayout" id="block-d24a2efcf1cc4e36aa9f"><div class="sqs-block-content">
+  <div class="
+      image-block-outer-wrapper
+      layout-caption-below
+      design-layout-inline
+      combination-animation-none
+      individual-animation-none
+      individual-text-animation-none
+    " data-test="image-block-inline-outer-wrapper" style="--image-component-focal-point: 50% 50%;--image-component-object-fit: cover;">
+      <figure class="sqs-block-image-figure intrinsic" style="max-width:2500px;">
+      <div class="image-block-wrapper">
+        <div class="sqs-image-shape-container-element js-image-container
+            has-aspect-ratio
+          " style="
+            position: relative;
+            padding-bottom:66.86869049072266%;
+            overflow: hidden;-webkit-mask-image: -webkit-radial-gradient(white, black);
+          ">
+          <img alt="" src="assets/images/20160418-222917-2500.webp" width="2500" height="1406" sizes="auto, (max-width: 640px) 100vw, (max-width: 767px) 50.00vw, 50.00vw" style="display:block;object-position: var(--image-component-focal-point);object-fit: var(--image-component-object-fit);" loading="lazy" decoding="async" srcset="assets/images/20160418-222917-500.webp 500w, assets/images/20160418-222917-1000.webp 1000w, assets/images/20160418-222917-2500.webp 2500w">
+        </div>
+      </div>
+        <figcaption class="image-caption-wrapper">
+          <div class="image-caption"></div>
+        </figcaption>
+      </figure>
+  </div>
+</div></div></div><div class="col sqs-col-6 span-6"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-html html-block" data-definition-name="website.components.html" id="block-yui_3_17_2_1_1563643108573_21953"><div class="sqs-block-content"><div class="sqs-text-block-container">
+  <div class="sqs-html-content"><h3 style="white-space:pre-wrap;">Design Focus</h3><p class="" style="white-space:pre-wrap;">The steering system dictates the size of the car’s turning radius, the dynamics of how the steering wheel affects the angle of the tires, and the effort required by the driver to turn the car. Benchmarking off of the team’s 2015 car (not pictured), the system targets for MY16 (pictured) focused on improving  <strong>significant backlash and serviceability issues</strong> that had plagued the previous year’s car. </p><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><p class="" style="white-space:pre-wrap;">The team’s previous two vehicles featured steering systems secured with bolts in shear, causing significant backlash- a phenomenon where you can turn the steering wheel significantly without the slightest tire movement. This in itself made our drivers uncertain when traversing any course, causing them to over-slow the car simply due to the uncertainty of how much they could turn the car. <strong>Without fixing this, it wouldn’t matter how well the rest of the car was designed because the driver wouldn’t be able to comfortably use the system to its greatest capacity.</strong></p></div>
+</div>
+</div></div><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="70.06369426751591" data-definition-name="website.components.imageLayout" id="block-d1db2155f3d6e1768e76"><div class="sqs-block-content">
+  <div class="
+      image-block-outer-wrapper
+      layout-caption-below
+      design-layout-inline
+      combination-animation-none
+      individual-animation-none
+      individual-text-animation-none
+    " data-test="image-block-inline-outer-wrapper" style="--image-component-focal-point: 50% 50%;--image-component-object-fit: cover;">
+      <figure class="sqs-block-image-figure intrinsic" style="max-width:2500px;">
+      <div class="image-block-wrapper">
+        <div class="sqs-image-shape-container-element js-image-container
+            has-aspect-ratio
+          " style="
+            position: relative;
+            padding-bottom:70.0636978149414%;
+            overflow: hidden;-webkit-mask-image: -webkit-radial-gradient(white, black);
+          ">
+          <img alt="" src="assets/images/fullsizeoutput-938-2500.webp" width="2500" height="2500" sizes="auto, (max-width: 640px) 100vw, (max-width: 767px) 50.00vw, 50.00vw" style="display:block;object-position: var(--image-component-focal-point);object-fit: var(--image-component-object-fit);" loading="lazy" decoding="async" srcset="assets/images/fullsizeoutput-938-500.webp 500w, assets/images/fullsizeoutput-938-1000.webp 1000w, assets/images/fullsizeoutput-938-2500.webp 2500w">
+        </div>
+      </div>
+        <figcaption class="image-caption-wrapper">
+          <div class="image-caption"></div>
+        </figcaption>
+      </figure>
+  </div>
+</div></div></div></div><div class="row sqs-row"><div class="col sqs-col-8 span-8"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-html html-block" data-definition-name="website.components.html" id="block-592232d8a8f80cd5942f"><div class="sqs-block-content"><div class="sqs-text-block-container">
+  <div class="sqs-html-content"><h3 style="white-space:pre-wrap;">Design Realization</h3><p class="" style="white-space:pre-wrap;">We minimized backlash via splined joint connections to <strong>increase steering response and precision</strong>. With each shaft’s rotation being efficiently transferred to the full system, driver comfort improved because turning inputs resulted in consistent outputs. The results were particularly noticeable with novice drivers in the seat.</p><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><p class="" style="white-space:pre-wrap;">With two new team members helping, we completed a system that improved serviceability, decreased weight, and improved steering precision, meeting our goals for the year. A removable shaft mount (showed in the rightmost picture above) allowed for easy system installation and maintenance because the middle U-joint was not constrained by two rigid mounts until secured by the 2nd mount’s bolts. <strong>Despite adding complexity to the mounting structure and requiring larger U-joints for splines, we reduced the steering system’s mass by 7% over MY15 and reached design finals at the competition with the full-car design.</strong></p></div>
+</div>
+</div></div><div class="row sqs-row"><div class="col sqs-col-4 span-4"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="103.44827586206897" data-definition-name="website.components.imageLayout" id="block-7275675db0e37e79587a"><div class="sqs-block-content">
+  <div class="
+      image-block-outer-wrapper
+      layout-caption-hidden
+      design-layout-inline
+      combination-animation-none
+      individual-animation-none
+      individual-text-animation-none
+    " data-test="image-block-inline-outer-wrapper" style="--image-component-focal-point: 50% 50%;--image-component-object-fit: cover;">
+      <figure class="sqs-block-image-figure intrinsic" style="max-width:948px;">
+      <div class="image-block-wrapper">
+        <div class="sqs-image-shape-container-element js-image-container
+            has-aspect-ratio
+          " style="
+            position: relative;
+            padding-bottom:103.44827270507812%;
+            overflow: hidden;-webkit-mask-image: -webkit-radial-gradient(white, black);
+          ">
+          <img alt="" src="assets/images/fullsizeoutput-923-948.webp" width="948" height="711" sizes="auto, (max-width: 640px) 100vw, (max-width: 767px) 33.33vw, 33.33vw" style="display:block;object-position: var(--image-component-focal-point);object-fit: var(--image-component-object-fit);" loading="lazy" decoding="async" srcset="assets/images/fullsizeoutput-923-500.webp 500w, assets/images/fullsizeoutput-923-948.webp 948w">
+        </div>
+      </div>
+      </figure>
+  </div>
+</div></div></div><div class="col sqs-col-4 span-4"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="105.41666666666667" data-definition-name="website.components.imageLayout" id="block-0fc3cb74976a1dddaa38"><div class="sqs-block-content">
+  <div class="
+      image-block-outer-wrapper
+      layout-caption-hidden
+      design-layout-inline
+      combination-animation-none
+      individual-animation-none
+      individual-text-animation-none
+    " data-test="image-block-inline-outer-wrapper" style="--image-component-focal-point: 50% 50%;--image-component-object-fit: cover;">
+      <figure class="sqs-block-image-figure intrinsic" style="max-width:2500px;">
+      <div class="image-block-wrapper">
+        <div class="sqs-image-shape-container-element js-image-container
+            has-aspect-ratio
+          " style="
+            position: relative;
+            padding-bottom:105.41666412353516%;
+            overflow: hidden;-webkit-mask-image: -webkit-radial-gradient(white, black);
+          ">
+          <img alt="" src="assets/images/20160421-224056-2500.webp" width="2500" height="4444" sizes="auto, (max-width: 640px) 100vw, (max-width: 767px) 33.33vw, 33.33vw" style="display:block;object-position: var(--image-component-focal-point);object-fit: var(--image-component-object-fit);" loading="lazy" decoding="async" srcset="assets/images/20160421-224056-500.webp 500w, assets/images/20160421-224056-1000.webp 1000w, assets/images/20160421-224056-2500.webp 2500w">
+        </div>
+      </div>
+      </figure>
+  </div>
+</div></div></div></div></div><div class="col sqs-col-4 span-4"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-spacer spacer-block" data-aspect-ratio="15.047021943573668" data-definition-name="website.components.spacer" id="block-yui_3_17_2_1_1563643108573_124035"><div class="sqs-block-content sqs-intrinsic" style="padding-bottom: 15.047%;">&nbsp;</div></div><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="150.78369905956112" data-definition-name="website.components.imageLayout" id="block-d4546d54495befe385ca"><div class="sqs-block-content">
+  <div class="
+      image-block-outer-wrapper
+      layout-caption-hidden
+      design-layout-inline
+      combination-animation-none
+      individual-animation-none
+      individual-text-animation-none
+    " data-test="image-block-inline-outer-wrapper" style="--image-component-focal-point: 50% 50%;--image-component-object-fit: cover;">
+      <figure class="sqs-block-image-figure intrinsic" style="max-width:2500px;">
+      <div class="image-block-wrapper">
+        <div class="sqs-image-shape-container-element js-image-container
+            has-aspect-ratio
+          " style="
+            position: relative;
+            padding-bottom:150.78370666503906%;
+            overflow: hidden;-webkit-mask-image: -webkit-radial-gradient(white, black);
+          ">
+          <img alt="" src="assets/images/img-3753-2500.webp" width="2500" height="3750" sizes="auto, (max-width: 640px) 100vw, (max-width: 767px) 33.33vw, 33.33vw" style="display:block;object-position: var(--image-component-focal-point);object-fit: var(--image-component-object-fit);" loading="lazy" decoding="async" srcset="assets/images/img-3753-500.webp 500w, assets/images/img-3753-1000.webp 1000w, assets/images/img-3753-2500.webp 2500w">
+        </div>
+      </div>
+      </figure>
+  </div>
+</div></div><div class="sqs-block website-component-block sqs-block-website-component sqs-block-spacer spacer-block sized vsize-1" data-definition-name="website.components.spacer" id="block-yui_3_17_2_1_1563643108573_135621"><div class="sqs-block-content">&nbsp;</div></div></div></div><div class="row sqs-row"><div class="col sqs-col-12 span-12"><div class="row sqs-row"><div class="col sqs-col-6 span-6"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="62.62626262626263" data-definition-name="website.components.imageLayout" id="block-85b7e4729de02b612cdc"><div class="sqs-block-content">
+  <div class="
+      image-block-outer-wrapper
+      layout-caption-hidden
+      design-layout-inline
+      combination-animation-none
+      individual-animation-none
+      individual-text-animation-none
+    " data-test="image-block-inline-outer-wrapper" style="--image-component-focal-point: 50% 50%;--image-component-object-fit: cover;">
+      <figure class="sqs-block-image-figure intrinsic" style="max-width:2500px;">
+      <div class="image-block-wrapper">
+        <div class="sqs-image-shape-container-element js-image-container
+            has-aspect-ratio
+          " style="
+            position: relative;
+            padding-bottom:62.62626266479492%;
+            overflow: hidden;-webkit-mask-image: -webkit-radial-gradient(white, black);
+          ">
+          <img alt="" src="assets/images/img-8956-2500.webp" width="2500" height="1875" sizes="auto, (max-width: 640px) 100vw, (max-width: 767px) 50.00vw, 50.00vw" style="display:block;object-position: var(--image-component-focal-point);object-fit: var(--image-component-object-fit);" loading="lazy" decoding="async" srcset="assets/images/img-8956-500.webp 500w, assets/images/img-8956-1000.webp 1000w, assets/images/img-8956-2500.webp 2500w">
+        </div>
+      </div>
+      </figure>
+  </div>
+</div></div></div><div class="col sqs-col-6 span-6"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-html html-block" data-definition-name="website.components.html" id="block-a382ed408b6bbe7c2a04"><div class="sqs-block-content"><div class="sqs-text-block-container">
+  <div class="sqs-html-content"><h3 style="white-space:pre-wrap;">Competition</h3><p class="" style="white-space:pre-wrap;">Placing <strong>6th overall at competition, MY16 was the team’s first completely-electric car to pass Formula SAE technical inspection</strong>.  Since switching from the internal combustion (engine) category at the Formula SAE competition to the electric vehicle (EV) category in 2012, the team had been learning how to incorporate a completely new powertrain, but it wasn’t until fall of 2015 that an MIT FSAE vehicle drove under its own power. Achieving a successful inspection in 2016 was spectacular because it meant that we could not only complete an electric car within a one-year build cycle, but also had a car that could be used for benchmarking success rather than assuming improvements year-to-year.</p></div>
+</div>
+</div></div></div></div><div class="sqs-block website-component-block sqs-block-website-component sqs-block-html html-block" data-definition-name="website.components.html" id="block-yui_3_17_2_1_1668115117952_7813"><div class="sqs-block-content"><div class="sqs-text-block-container">
+  <div class="sqs-html-content"><h3 style="white-space:pre-wrap;">Fast facts</h3><ul data-rte-list="default"><li><p class="" style="white-space:pre-wrap;">We used an off-the-shelf splined steering rack designed for FSAE cars.</p></li><li><p class="" style="white-space:pre-wrap;">The steering rack used was heavier than some options, but a key criteria for us was making sure the driver felt confident when in control of the vehicle inputs. The rack’s design is robust, has a good rack travel ratio, and does not exhibit any noticeable backlash. The travel ratio and lack of backlash made the steering comfortable for the driver, making it an easy design decision and justifiable purchase for the team.</p></li><li><p class="" style="white-space:pre-wrap;">While more qualitative than quantitative, driver confidence was a key metric because the target user is a student driver who usually has minimal experience driving at a vehicle’s traction limit. Ease of use is crucial to enabling the driver to maximize the car’s performance because if the driver isn’t sure what the car will do when they make an input, they will hesitate while driving, decreasing performance in the dynamic events.</p></li><li><p class="" style="white-space:pre-wrap;">If you’re designing your own FSAE steering rack or considering different options, splined shafts are the gold standard. A lighter system will not be worth it if it allows backlash in the system.</p></li><li><p class="" style="white-space:pre-wrap;">After the rack decision, the next most important piece to the design is the Ackerman angles, rack travel ratio, and steering linkage geometry.</p></li></ul></div>
+</div>
+</div></div><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="39.375" data-definition-name="website.components.imageLayout" id="block-e30c5a2c49853ad94c7f"><div class="sqs-block-content">
+  <div class="
+      image-block-outer-wrapper
+      layout-caption-hidden
+      design-layout-inline
+      combination-animation-none
+      individual-animation-none
+      individual-text-animation-none
+    " data-test="image-block-inline-outer-wrapper" style="--image-component-focal-point: 50% 50%;--image-component-object-fit: cover;">
+      <figure class="sqs-block-image-figure intrinsic" style="max-width:2500px;">
+      <div class="image-block-wrapper">
+        <div class="sqs-image-shape-container-element js-image-container
+            has-aspect-ratio
+          " style="
+            position: relative;
+            padding-bottom:39.375%;
+            overflow: hidden;-webkit-mask-image: -webkit-radial-gradient(white, black);
+          ">
+          <img alt="" src="assets/images/img-5937-2500.webp" width="2500" height="1667" sizes="auto, (max-width: 640px) 100vw, (max-width: 767px) 100.00vw, 100.00vw" style="display:block;object-position: var(--image-component-focal-point);object-fit: var(--image-component-object-fit);" loading="lazy" decoding="async" srcset="assets/images/img-5937-500.webp 500w, assets/images/img-5937-1000.webp 1000w, assets/images/img-5937-2500.webp 2500w">
+        </div>
+      </div>
+      </figure>
+  </div>
+</div></div><div class="sqs-block website-component-block sqs-block-website-component sqs-block-html html-block" data-definition-name="website.components.html" id="block-yui_3_17_2_1_1740591386265_5226"><div class="sqs-block-content"><div class="sqs-text-block-container">
+  <div class="sqs-html-content"><h3 style="white-space:pre-wrap;">More Resources</h3><ul data-rte-list="default"><li><p class="" style="white-space:pre-wrap;">Our team’s next steering design was written up as a senior thesis, and can be found here: </p></li><li><p class="" style="white-space:pre-wrap;"><a href="https://stevensprojectportfolio.wordpress.com/wp-content/uploads/2017/07/ug-thesis.pdf">Steven’s steering thesis</a>.</p></li></ul></div>
+</div>
+</div></div><div class="row sqs-row"><div class="col sqs-col-4 span-4"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-definition-name="website.components.button" id="block-yui_3_17_2_1_1742658602013_15030"><div class="sqs-block-content">
+<div class="sqs-block-button-container  sqs-block-button-container--center " data-button-size="medium" data-button-type="primary">
+  <a href="fsae-driving" class="sqs-block-button-element--medium sqs-button-element--primary sqs-block-button-element" target="_blank">
+    FSAE Driver Training
+  </a>
+</div>
+<style>#block-yui_3_17_2_1_1742658602013_15030 {
+    --sqs-block-content-flex: 0;
+  }</style>
+</div></div></div><div class="col sqs-col-4 span-4"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-definition-name="website.components.button" id="block-yui_3_17_2_1_1742658602013_12357"><div class="sqs-block-content">
+<div class="sqs-block-button-container  sqs-block-button-container--center " data-button-size="medium" data-button-type="primary">
+  <a href="fsae-kinematics" class="sqs-block-button-element--medium sqs-button-element--primary sqs-block-button-element" target="_blank">
+    FSAE Suspension
+  </a>
+</div>
+<style>#block-yui_3_17_2_1_1742658602013_12357 {
+    --sqs-block-content-flex: 0;
+  }</style>
+</div></div></div><div class="col sqs-col-4 span-4"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-definition-name="website.components.button" id="block-yui_3_17_2_1_1742658602013_19167"><div class="sqs-block-content">
+<div class="sqs-block-button-container  sqs-block-button-container--center " data-button-size="medium" data-button-type="primary">
+  <a href="fsae-resources" class="sqs-block-button-element--medium sqs-button-element--primary sqs-block-button-element" target="_blank">
+    Other FSAE Resources
+  </a>
+</div>
+<style>#block-yui_3_17_2_1_1742658602013_19167 {
+    --sqs-block-content-flex: 0;
+  }</style>
+</div></div></div></div><div class="sqs-block website-component-block sqs-block-website-component sqs-block-spacer spacer-block sized vsize-1" data-definition-name="website.components.spacer" id="block-yui_3_17_2_1_1771474739059_25840"><div class="sqs-block-content">&nbsp;</div></div></div></div></div>
+          </div>
+          <footer class="site-footer">
+            <div class="sqs-layout sqs-grid-12 columns-12 empty" data-type="block-field" id="footer-blocks"><div class="row sqs-row"><div class="col sqs-col-12 span-12"></div></div></div>
+          </footer>
+    		</div>
+      </div>
+    </div>
+    <div class="index-nav">
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="display:none" data-usage="social-icons-svg"><symbol id="email-icon" viewBox="0 0 64 64"><path d="M17,22v20h30V22H17z M41.1,25L32,32.1L22.9,25H41.1z M20,39V26.6l12,9.3l12-9.3V39H20z"></path></symbol><symbol id="email-mask" viewBox="0 0 64 64"><path d="M41.1,25H22.9l9.1,7.1L41.1,25z M44,26.6l-12,9.3l-12-9.3V39h24V26.6z M0,0v64h64V0H0z M47,42H17V22h30V42z"></path></symbol></svg>
+</body>
+</html>

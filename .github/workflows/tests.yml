@@ -1,0 +1,44 @@
+# Runs every site check on each push. Chrome is started with the outside internet blocked.
+# After a push, the result and log are saved in this repository, outside the branches, so plain git can read them:
+#   git fetch origin "+refs/ci-results/*:refs/ci-results/*"
+#   git show refs/ci-results/latest:result.txt
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only for the last step, which saves the result
+
+jobs:
+  site:
+    name: Website
+    runs-on: ubuntu-latest   # comes with Google Chrome
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: All site tests
+        run: node --test --test-reporter=spec "tests/*.test.js" 2>&1 | tee "$RUNNER_TEMP/tests.txt"
+      - name: Save the result where git can fetch it
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        env:
+          TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/result" && cd "$RUNNER_TEMP/result" && git init -q
+          printf 'result: %s\ncommit: %s\nrun: %s/actions/runs/%s\n' "$RESULT" "$GITHUB_SHA" "$REPO_URL" "$GITHUB_RUN_ID" > result.txt
+          if [ -f ../tests.txt ]; then cp ../tests.txt .; fi
+          git add -A
+          git -c user.name="Test results" -c user.email="actions@users.noreply.github.com" commit -q -m "Test result: $RESULT"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -q --force "$REPO_URL" HEAD:refs/ci-results/latest
