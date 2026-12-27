@@ -110,6 +110,25 @@ test('in a real browser', { concurrency: 4 }, async t => {
     await page.until(`${shown} === 'racing'`, 'first picture comes back');
   }));
 
+  // Requirement: "can you make the transitions between photos on the home page smoother?"
+  check('home page pictures fade smoothly into each other', () => visit('', {}, async page => {
+    // Reads how visible each picture is, on every frame, while the links are pointed at in turn
+    const frames = await page.run(`(async () => {
+      const imgs = [...document.querySelectorAll('.image-container[data-url-id] img')], frames = [];
+      const point = id => document.querySelector('.collection-nav [data-url-id=' + id + ']').dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+      const record = async ms => { for (const end = performance.now() + ms; performance.now() < end;) {
+        await new Promise(requestAnimationFrame);
+        frames.push(imgs.map(i => Number(getComputedStyle(i).opacity)));
+      } };
+      point('projects'); await record(500);
+      point('resume'); await record(2000);
+      return frames;
+    })()`);
+    assert.ok(frames.some(f => f.filter(v => v > 0.05 && v < 0.95).length >= 2), 'two pictures are partly visible during the change');
+    for (const f of frames) assert.ok(Math.abs(f[0] + f[1] + f[2] - 1) < 0.03, `visibility adds up to 100%: ${f}`);
+    assert.deepEqual(frames.at(-1), [0, 1, 0], 'only the chosen picture is left');
+  }));
+
   check('home page pictures change by themselves', () => visit('', {}, page =>
     page.until(`document.querySelector('.image-container.active').dataset.urlId === 'resume'`, 'second picture shows', 8000)));
 
