@@ -12,7 +12,7 @@ async function launch() {
   if (!CHROME) throw Error('Google Chrome was not found. Set CHROME to its full path.');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-test-'));
   const args = ['--headless=new', '--remote-debugging-pipe', '--user-data-dir=' + dir, '--no-first-run', '--mute-audio',
-    '--autoplay-policy=no-user-gesture-required', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost'];
+    '--autoplay-policy=no-user-gesture-required', '--disable-backgrounding-occluded-windows', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost'];
   if (process.env.CI) args.push('--no-sandbox');
   const chrome = spawn(CHROME, [...args, 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   const waiting = new Map(), listeners = new Map();
