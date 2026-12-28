@@ -34,6 +34,12 @@ Links between pages have no leading slash: `href="racing"`.
 The contact forms open the visitor's own email app with the message filled in. The address comes from the email icon
 in the page header.
 
+## See the visitor numbers
+
+Sign in at https://wtharvey.goatcounter.com. The script is the last line of every page, so add it to new pages too.
+Visits to the local copy are not counted. To leave out your own visits to the live site, open
+https://www.wthprojects.com/#toggle-goatcounter once in each browser you use.
+
 ## Publish it on GitHub Pages
 
 1. On GitHub, create an empty **public** repository named `wthprojects` and push this folder to it.
