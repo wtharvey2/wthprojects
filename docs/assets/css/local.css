@@ -3,6 +3,9 @@
 /* Soft fade between pages, as before (ignored by older browsers) */
 @view-transition { navigation: auto; }
 
+/* The header only turns transparent when it hides, so stop its invisible links from catching clicks */
+.site-header.hide-header { pointer-events: none; }
+
 /* Pictures fill their frame around the chosen focal point */
 .index-gallery-wrapper .image-container img,
 .sqs-gallery-design-stacked-slide > img,

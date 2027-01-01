@@ -84,10 +84,15 @@ test('in a real browser', { concurrency: 4 }, async t => {
 
   check('the header hides when scrolling down and returns when scrolling up', () => visit('resume', {}, async page => {
     const hidden = `document.querySelector('.site-header').classList.contains('hide-header')`;
+    const clickable = `[...document.querySelectorAll('.site-header a')].some(a => { const r = a.getBoundingClientRect(); return r.width > 0 && a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })`;
+    await page.until(clickable, 'header links can be clicked');
     await page.run('scrollTo(0, 900)');
     await page.until(hidden, 'header hides');
+    // Checked straight away, while the header is still fading and its links are still on the screen
+    assert.equal(await page.run(clickable), false, 'hidden header links cannot be clicked');
     await page.run('scrollTo(0, 600)');
     await page.until('!' + hidden, 'header returns');
+    await page.until(clickable, 'header links can be clicked again');
   }));
 
   check('the phone menu opens, shows its links, and closes', () => visit('will', phone, async page => {
